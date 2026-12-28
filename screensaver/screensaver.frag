@@ -6,7 +6,7 @@ layout(location = 0) out vec4 fragColor;
 layout(std140, binding = 0) uniform buf {
   mat4 qt_Matrix;
   float qt_Opacity;
-  vec2 grid;
+  vec2 size;
   float time;
 };
 
@@ -26,11 +26,11 @@ vec3 bar(vec3 color, float y, float center, vec3 tint) {
 }
 
 void main() {
-  vec2 p = floor(qt_TexCoord0 * grid);
+  vec2 p = floor(qt_TexCoord0 * size);
   vec2 cell = floor(p / 8.0);
   vec2 at = p - cell * 8.0;
-  float columns = ceil(grid.x / 8.0);
-  float rows = floor(grid.y / 8.0);
+  float columns = ceil(size.x / 8.0);
+  float rows = floor(size.y / 8.0);
 
   // Printed from the top, and once the screen is full it moves up a line for
   // each new one.
@@ -46,9 +46,9 @@ void main() {
     float across = random(vec2(cell.x, mod(row, 4096.0))) < 0.5 ? at.x : 7.0 - at.x;
     if (abs(across - at.y) < 1.5) {
       color = LIGHT;
-      color = bar(color, p.y, grid.y * (0.5 + 0.42 * sin(time * 0.31)), vec3(0.60, 0.40, 0.35));
-      color = bar(color, p.y, grid.y * (0.5 + 0.42 * sin(time * 0.31 + 0.5)), vec3(0.72, 0.78, 0.44));
-      color = bar(color, p.y, grid.y * (0.5 + 0.42 * sin(time * 0.31 + 1.0)), vec3(0.44, 0.64, 0.70));
+      color = bar(color, p.y, size.y * (0.5 + 0.42 * sin(time * 0.31)), vec3(0.60, 0.40, 0.35));
+      color = bar(color, p.y, size.y * (0.5 + 0.42 * sin(time * 0.31 + 0.5)), vec3(0.72, 0.78, 0.44));
+      color = bar(color, p.y, size.y * (0.5 + 0.42 * sin(time * 0.31 + 1.0)), vec3(0.44, 0.64, 0.70));
     }
   }
 
