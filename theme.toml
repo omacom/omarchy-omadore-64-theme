@@ -145,6 +145,7 @@ selected_border_alpha = 1.0
 pressed_border = "#d5df7c"
 pressed_fill_alpha = 0.2
 field_border = "#ffffff"
+field_focus_border = "#d5df7c"
 field_background = "#000000"
 selection_color = "#d5df7c"
 selection_fill_alpha = 0.35
