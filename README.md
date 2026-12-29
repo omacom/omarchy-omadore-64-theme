@@ -1,5 +1,7 @@
 # Omadore 64
 
+**Omadore 64 now ships with Omarchy.** Pick it under _Vintage Machines_ in the theme picker. This repo is archived, and changes happen in [omacom/omarchy](https://github.com/omacom/omarchy/tree/quattro/themes).
+
 38911 bytes free, and a border to match.
 
 ![The desktop](preview.png)
